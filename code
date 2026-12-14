@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        h1 {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 40px;
+        }
+        table {
+            border: 2px solid black;
+            margin: 20px auto;
+        }
+        input[type="text"] {
+            width: 100%;
+            height: 40px;
+            font-size: 20px;
+        }
+        input[type="button"] {
+            width: 60px;
+            height: 50px;
+            font-size: 20px;
+            background-color: green;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Calculator</h1>
+
+    <table>
+        <tr>
+            <td colspan="3"><input type="text" id="result" readonly></td>
+            <td><input type="button" value="C" onclick="clearScreen()"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="1" onclick="show('1')"></td>
+            <td><input type="button" value="2" onclick="show('2')"></td>
+            <td><input type="button" value="3" onclick="show('3')"></td>
+            <td><input type="button" value="/" onclick="show('/')"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="4" onclick="show('4')"></td>
+            <td><input type="button" value="5" onclick="show('5')"></td>
+            <td><input type="button" value="6" onclick="show('6')"></td>
+            <td><input type="button" value="*" onclick="show('*')"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="7" onclick="show('7')"></td>
+            <td><input type="button" value="8" onclick="show('8')"></td>
+            <td><input type="button" value="9" onclick="show('9')"></td>
+            <td><input type="button" value="-" onclick="show('-')"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="0" onclick="show('0')"></td>
+            <td><input type="button" value="." onclick="show('.')"></td>
+            <td><input type="button" value="=" onclick="calculate()"></td>
+            <td><input type="button" value="+" onclick="show('+')"></td>
+        </tr>
+    </table>
+
+    <script>
+        // 1. Add clicked button value to the screen
+        function show(value) {
+            document.getElementById("result").value += value;
+        }
+
+        // 2. Calculate the math expression on the screen
+        function calculate() {
+            let expression = document.getElementById("result").value;
+            document.getElementById("result").value = eval(expression);
+        }
+
+        // 3. Clear the screen
+        function clearScreen() {
+            document.getElementById("result").value = "";
+        }
+    </script>
+
+</body>
+</html>
